@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Inbox Lab — Email Testing Dashboard</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#111c2e;--line:#26364d;--muted:#91a2bb;--text:#eef4ff;--accent:#7c9cff;--green:#52d6a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#1a2b4b 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:1050px;margin:auto;padding:32px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:25px}.brand{display:flex;gap:12px;align-items:center}.logo{width:42px;height:42px;border-radius:13px;background:linear-gradient(135deg,#7194ff,#9a78ff);display:grid;place-items:center;font-size:21px}.eyebrow{color:var(--muted);font-size:12px;letter-spacing:.12em;text-transform:uppercase}.brand h1{font-size:21px;margin:0}.status{border:1px solid #315b50;background:#102a27;color:#8ce5c1;border-radius:30px;padding:7px 12px;font-size:12px}
+.notice{background:#282315;border:1px solid #65532b;color:#f2d99b;padding:13px 15px;border-radius:13px;margin:18px 0 22px}.notice strong{display:block;margin-bottom:3px}
+.grid{display:grid;grid-template-columns:300px 1fr;gap:18px}.panel{background:rgba(17,28,46,.94);border:1px solid var(--line);border-radius:17px;overflow:hidden}.pad{padding:18px}.section-title{font-size:14px;font-weight:700;margin:0 0 13px}.muted{color:var(--muted)}.mailbox{border:1px solid var(--line);background:#0c1627;border-radius:12px;padding:14px;margin-bottom:13px}.mailbox small{display:block;color:var(--muted);margin-bottom:7px}.address{font-weight:650;overflow-wrap:anywhere}.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}button{border:1px solid #3a4e6b;background:#1b2a42;color:var(--text);border-radius:9px;padding:9px 12px;font:inherit;font-size:13px;cursor:pointer}button.primary{background:#6f8fff;border-color:#6f8fff;color:#071126;font-weight:700}button:hover{filter:brightness(1.12)}.stat{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #243249;font-size:13px}.stat:last-child{border:0}.toolbar{display:flex;align-items:center;justify-content:space-between;padding:17px 18px;border-bottom:1px solid var(--line);gap:10px;flex-wrap:wrap}.toolbar h2{font-size:16px;margin:0}.message{padding:16px 18px;border-bottom:1px solid #223149;cursor:pointer}.message:last-child{border:0}.message:hover,.message.active{background:#17253a}.msghead{display:flex;justify-content:space-between;gap:10px}.sender{font-weight:650}.time{color:var(--muted);font-size:12px;white-space:nowrap}.subject{margin:4px 0;color:#dce7f8}.preview{color:var(--muted);font-size:13px}.detail{padding:20px;border-top:1px solid var(--line);background:#0d1728;min-height:120px}.detail h3{margin:0 0 8px;font-size:16px}.empty{padding:34px 18px;text-align:center;color:var(--muted)}footer{color:var(--muted);font-size:12px;text-align:center;margin-top:22px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}.top{align-items:flex-start}.panel{min-width:0}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand"><div class="logo">✉</div><div><div class="eyebrow">Personal workspace</div><h1>Inbox Lab</h1></div></div><div class="status">● Demo mode</div></header>
+<div class="notice"><strong>Info penting — ini dashboard demo.</strong>Pesan yang terlihat di bawah adalah contoh lokal, bukan email sungguhan. Website statis GitHub Pages tidak menerima email. Untuk inbox nyata, perlu domain/alamat yang sah dan layanan email yang menyediakan akses API.</div>
+<div class="grid">
+<aside class="panel pad"><h2 class="section-title">Mailbox</h2><div class="mailbox"><small>Alamat contoh</small><div class="address" id="address">demo-inbox@example.test</div><div class="actions"><button id="copy">Salin alamat</button><button id="new" class="primary">Buat contoh baru</button></div></div>
+<h2 class="section-title">Ringkasan</h2><div class="stat"><span class="muted">Mode</span><strong>Simulasi</strong></div><div class="stat"><span class="muted">Pesan contoh</span><strong id="count">3</strong></div><div class="stat"><span class="muted">Penyimpanan</span><strong>Di browser</strong></div>
+<p class="muted" style="font-size:12px;margin-top:16px">Jangan gunakan alamat contoh untuk mendaftar layanan. Domain <code>example.test</code> memang bukan alamat email publik.</p></aside>
+<section class="panel"><div class="toolbar"><h2>Inbox <span class="muted" id="inboxCount">(3)</span></h2><button id="refresh">Muat ulang contoh</button></div><div id="messages"></div><div class="detail" id="detail"><div class="muted">Pilih pesan untuk melihat isi contoh.</div></div></section>
+</div>
+<footer>Inbox Lab · Demo antarmuka untuk pengujian pribadi · Tidak mengirim atau menerima email.</footer>
+</main>
+<script>
+const samples=[
+{from:"Mail Tester",subject:"Selamat datang di Inbox Lab",time:"09:42",preview:"Ini adalah pesan contoh untuk melihat tampilan inbox.",body:"Halo! Ini pesan simulasi. Tidak ada email yang dikirim ke alamat ini."},
+{from:"System Preview",subject:"Contoh notifikasi",time:"Kemarin",preview:"Pratinjau notifikasi untuk pengujian tampilan.",body:"Notifikasi ini hanya data contoh yang tersimpan di kode halaman."},
+{from:"Demo Service",subject:"Pengujian antarmuka berhasil",time:"28 Nov",preview:"Layout inbox dan panel detail siap dicoba.",body:"Kamu sedang melihat demo frontend. Integrasi email sungguhan membutuhkan penyedia email dan backend yang sah."}
+];
+let current=samples;
+const $=id=>document.getElementById(id);
+function render(){ $("count").textContent=current.length;$("inboxCount").textContent="("+current.length+")";$("messages").innerHTML="";
+if(!current.length){$("messages").innerHTML='<div class="empty">Belum ada pesan contoh.</div>';return}
+current.forEach((m,i)=>{const el=document.createElement("div");el.className="message";el.innerHTML='<div class="msghead"><span class="sender"></span><span class="time"></span></div><div class="subject"></div><div class="preview"></div>';el.querySelector(".sender").textContent=m.from;el.querySelector(".time").textContent=m.time;el.querySelector(".subject").textContent=m.subject;el.querySelector(".preview").textContent=m.preview;el.onclick=()=>show(i,el);$("messages").appendChild(el)})}
+function show(i,el){document.querySelectorAll(".message").forEach(x=>x.classList.remove("active"));el.classList.add("active");const m=current[i];$("detail").innerHTML="";const h=document.createElement("h3");h.textContent=m.subject;const p=document.createElement("p");p.className="muted";p.textContent="Dari: "+m.from+" · "+m.time;const b=document.createElement("p");b.textContent=m.body;$("detail").append(h,p,b)}
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText($("address").textContent);$("copy").textContent="Tersalin ✓"}catch(e){$("copy").textContent="Salin manual"}};
+$("new").onclick=()=>{$("address").textContent="demo-"+Math.random().toString(36).slice(2,8)+"@example.test";$("copy").textContent="Salin alamat"};
+$("refresh").onclick=()=>{current=[...samples];render();$("detail").innerHTML='<div class="muted">Contoh dimuat ulang. Pilih pesan untuk melihat detail.</div>'};
+render();
+</script></body></html>
